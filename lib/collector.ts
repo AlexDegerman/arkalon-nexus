@@ -1,5 +1,5 @@
 import 'server-only'
-import { APP_SLUGS, type AppSlug } from '@/constants/apps'
+import { APP_SLUGS, toAppSlug, type AppSlug } from '@/constants/apps'
 import { getPool } from '@/lib/db'
 import { getAppInternalUrl, getInternalSecret } from '@/lib/env'
 import { recordMilestones, type PayloadMap } from '@/lib/milestones'
@@ -236,10 +236,6 @@ async function collectApp(slug: AppSlug): Promise<AppCollectionSummary> {
     status: result.status,
     reason: result.valid ? null : result.reason
   }
-}
-
-function toAppSlug(value: string): AppSlug | null {
-  return APP_SLUGS.find((slug) => slug === value) ?? null
 }
 
 async function loadPayloads(): Promise<PayloadMap> {

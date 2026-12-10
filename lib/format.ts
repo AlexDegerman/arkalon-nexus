@@ -145,3 +145,23 @@ export function formatCount(value: bigint, notation: NotationMode): string {
 export function parseBigInt(value: string): bigint {
   return BigInt(value.split('.')[0])
 }
+
+export function formatUtcClock(date: Date): string {
+  return date.toISOString().slice(11, 16)
+}
+
+export function formatUtcShortDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC'
+  })
+}
+
+export function formatUtcMonthYear(isoDate: string): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  })
+}

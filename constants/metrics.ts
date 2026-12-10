@@ -36,6 +36,7 @@ export interface PlayerDefinitions {
 export interface AppMetricConfig {
   players: PlayerDefinitions
   playtime: string | null
+  averagePlaytime?: boolean
   metrics: Readonly<Record<string, MetricDef>>
   distributions: Readonly<Record<string, DistributionDef>>
 }
@@ -73,6 +74,12 @@ export const PLAYER_FIELD_LABELS = {
 } as const
 
 export const PLAYTIME_LABEL = 'Hours played'
+
+export const AVERAGE_PLAYTIME = {
+  label: 'Average hours per player',
+  definition:
+    'Hours played divided by players. Only shown where playtime covers the whole history of the game.'
+} as const
 
 export const ECOSYSTEM_METRICS = {
   unique_players: {
@@ -266,6 +273,7 @@ export const APP_METRICS: Record<AppSlug, AppMetricConfig> = {
     },
     playtime:
       'Time spent on puzzle attempts, as reported by the game and capped at 15 minutes per attempt. Trial runs are not counted.',
+    averagePlaytime: true,
     metrics: {
       attempts_total: {
         label: 'Puzzles played',
@@ -371,6 +379,7 @@ export const APP_METRICS: Record<AppSlug, AppMetricConfig> = {
     },
     playtime:
       'Seconds with the game open in a visible tab. Offline progress is not counted.',
+    averagePlaytime: true,
     metrics: {
       rp_all_time_sum: {
         label: 'RP all time',

@@ -85,3 +85,7 @@ export const APPS = {
 export type AppSlug = keyof typeof APPS
 
 export const APP_SLUGS = Object.keys(APPS) as [AppSlug, ...AppSlug[]]
+
+export function toAppSlug(value: string): AppSlug | null {
+  return APP_SLUGS.find((slug) => slug === value) ?? null
+}
