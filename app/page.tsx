@@ -3,6 +3,7 @@ import { AppCard } from '@/components/overview/AppCard'
 import { HeroRow } from '@/components/overview/HeroRow'
 import { MilestoneList } from '@/components/overview/MilestoneList'
 import { PulseFeed } from '@/components/overview/PulseFeed'
+import { TrackingNotice } from '@/components/overview/TrackingNotice'
 import { AutoRefresh } from '@/components/ui/AutoRefresh'
 import { getOverview } from '@/lib/queries'
 
@@ -26,6 +27,7 @@ export default async function OverviewPage() {
             {view.hero && (
               <HeroRow hero={view.hero} shares={view.playtimeSplit} />
             )}
+            <TrackingNotice asOf={view.updatedAt} />
             <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
               <section
                 aria-label="Apps"

@@ -1,7 +1,14 @@
 import { BigValue } from '@/components/ui/BigValue'
+import { AppSlug } from '@/constants/apps'
+import { isCountedSinceStart, TRACKING_START_LABEL } from '@/constants/tracking'
 import type { MetricGroupView } from '@/types/stats'
 
-export function MetricGroups({ groups }: { groups: MetricGroupView[] }) {
+interface MetricGroupsProps {
+  slug: AppSlug
+  groups: MetricGroupView[]
+}
+
+export function MetricGroups({ slug, groups }: MetricGroupsProps) {
   return (
     <>
       {groups.map((group) => (
@@ -15,6 +22,11 @@ export function MetricGroups({ groups }: { groups: MetricGroupView[] }) {
               >
                 <dt className="min-w-0 text-xs text-text-muted">
                   {metric.label}
+                  {isCountedSinceStart(slug, metric.key) && (
+                    <span className="ml-1.5 font-mono text-[9px]">
+                      since {TRACKING_START_LABEL}
+                    </span>
+                  )}
                 </dt>
                 <dd className="shrink-0 text-sm font-semibold text-text-primary">
                   <BigValue value={metric.value} kind={metric.kind} />

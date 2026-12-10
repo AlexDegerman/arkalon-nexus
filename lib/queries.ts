@@ -38,7 +38,6 @@ import type {
   StatsPayload
 } from '@/types/stats'
 
-const HOUR_MS = 3_600_000
 const DAY_MS = 86_400_000
 const STALE_MS = 15 * 60 * 1000
 const CARD_DAYS = 14
@@ -195,7 +194,19 @@ async function loadMilestones(): Promise<MilestoneView[]> {
       label,
       backfilled,
       observed_at
-    FROM milestones
+    FROM (
+      SELECT DISTINCT ON (scope, metric_key)
+        id,
+        label,
+        backfilled,
+        observed_at,
+        threshold
+      FROM milestones
+      ORDER BY
+        scope,
+        metric_key,
+        threshold DESC
+    ) latest
     ORDER BY
       backfilled ASC,
       observed_at DESC,

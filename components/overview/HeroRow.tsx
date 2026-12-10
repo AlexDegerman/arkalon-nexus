@@ -36,6 +36,10 @@ function Tile({
   )
 }
 
+function sharePercent(share: number): string {
+  return share > 0 && share < 0.01 ? '<1%' : `${(share * 100).toFixed(0)}%`
+}
+
 function SplitBar({ shares }: { shares: PlaytimeShareView[] }) {
   if (shares.length === 0) return null
 
@@ -69,7 +73,7 @@ function SplitBar({ shares }: { shares: PlaytimeShareView[] }) {
               className="size-1.5 rounded-full"
               style={{ backgroundColor: APP_STYLES[share.slug].glow }}
             />
-            {APP_STYLES[share.slug].short} {(share.share * 100).toFixed(0)}%
+            {APP_STYLES[share.slug].short} {sharePercent(share.share)}
           </span>
         ))}
       </div>

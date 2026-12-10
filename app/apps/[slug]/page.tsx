@@ -100,7 +100,7 @@ export default async function AppDetailPage({ params }: PageProps) {
             </div>
 
             <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
-              <MetricGroups groups={view.groups} />
+              <MetricGroups slug={slug} groups={view.groups} />
               <DistributionBars distributions={view.distributions} />
             </div>
 
