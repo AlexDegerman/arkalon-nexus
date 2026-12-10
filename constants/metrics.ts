@@ -169,12 +169,6 @@ export const APP_METRICS: Record<AppSlug, AppMetricConfig> = {
         kind: 'count',
         definition: 'Predictions placed by players.'
       },
-      predictions_24h: {
-        label: 'Predictions, 24h',
-        group: 'play',
-        kind: 'count',
-        definition: 'Predictions placed in the last 24 hours.'
-      },
       laps_total: {
         label: 'Laps completed',
         group: 'play',
