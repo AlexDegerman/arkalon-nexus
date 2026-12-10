@@ -11,7 +11,7 @@ export function AppCard({ card }: { card: AppCardView }) {
   const unit = card.activityTitle.startsWith('Hours') ? 'hours' : 'new players'
 
   return (
-    <article className="relative flex flex-col gap-4 rounded-lg border border-border-default bg-bg-elevated p-4 transition-colors hover:border-border-accent">
+    <article className="relative flex flex-col gap-4 rounded-lg border border-border-default bg-bg-elevated p-4 transition-colors hover:border-accent-nexus">
       <header className="flex items-start justify-between gap-3">
         <div>
           <h3 className={`text-base font-semibold ${app.accent.text}`}>
@@ -22,13 +22,13 @@ export function AppCard({ card }: { card: AppCardView }) {
               {app.name}
             </Link>
           </h3>
-          <p className="text-xs text-text-secondary">{app.tagline}</p>
+          <p className="text-xs text-text-muted">{app.tagline}</p>
         </div>
         <StatusDot status={card.status} />
       </header>
 
       {!card.hasData ? (
-        <p className="text-xs text-text-secondary">No data collected yet.</p>
+        <p className="text-xs text-text-muted">No data collected yet.</p>
       ) : (
         <>
           {card.stale && card.asOf && (
@@ -39,7 +39,7 @@ export function AppCard({ card }: { card: AppCardView }) {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
             {card.playersTotal !== null && (
               <div>
-                <dt className="text-xs text-text-secondary">Players</dt>
+                <dt className="text-xs text-text-muted">Players</dt>
                 <dd className="text-lg font-semibold">
                   <BigValue value={card.playersTotal} />
                 </dd>
@@ -47,7 +47,7 @@ export function AppCard({ card }: { card: AppCardView }) {
             )}
             {card.active24h !== null && (
               <div>
-                <dt className="text-xs text-text-secondary">Active 24h</dt>
+                <dt className="text-xs text-text-muted">Active 24h</dt>
                 <dd className="text-lg font-semibold">
                   <BigValue value={card.active24h} />
                 </dd>
@@ -55,7 +55,7 @@ export function AppCard({ card }: { card: AppCardView }) {
             )}
             {card.heroMetrics.map((metric) => (
               <div key={metric.key}>
-                <dt className="text-xs text-text-secondary">{metric.label}</dt>
+                <dt className="text-xs text-text-muted">{metric.label}</dt>
                 <dd className="text-lg font-semibold">
                   <BigValue value={metric.value} kind={metric.kind} />
                 </dd>
@@ -63,7 +63,7 @@ export function AppCard({ card }: { card: AppCardView }) {
             ))}
           </dl>
           <div>
-            <div className="mb-1 text-xs text-text-secondary">
+            <div className="mb-1 text-xs text-text-muted">
               {card.activityTitle}
             </div>
             <BarChart

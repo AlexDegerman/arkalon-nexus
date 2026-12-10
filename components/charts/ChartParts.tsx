@@ -6,7 +6,7 @@ function shortDate(date: string): string {
 
 export function ChartDates({ from, to }: { from: string; to: string }) {
   return (
-    <div className="mt-1 flex justify-between font-mono text-xs text-text-secondary">
+    <div className="mt-1 flex justify-between font-mono text-xs text-text-muted">
       <span>{shortDate(from)}</span>
       <span>{shortDate(to)}</span>
     </div>
@@ -16,7 +16,7 @@ export function ChartDates({ from, to }: { from: string; to: string }) {
 export function ChartEmpty({ height }: { height: string }) {
   return (
     <div
-      className={`flex items-center justify-center rounded-md border border-dashed border-border-default text-xs text-text-secondary ${height}`}
+      className={`flex items-center justify-center rounded-md border border-dashed border-border-default text-xs text-text-muted ${height}`}
     >
       Not enough data yet
     </div>

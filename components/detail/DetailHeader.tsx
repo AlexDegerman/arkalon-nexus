@@ -11,7 +11,7 @@ export function DetailHeader({ view }: { view: DetailView }) {
     <section className="flex flex-col gap-3">
       <Link
         href="/"
-        className="text-xs text-text-secondary transition-colors hover:text-text-primary"
+        className="text-xs text-text-muted transition-colors hover:text-text-primary"
       >
         All apps
       </Link>
@@ -20,18 +20,18 @@ export function DetailHeader({ view }: { view: DetailView }) {
           <h1 className={`text-2xl font-bold ${app.accent.text}`}>
             {app.name}
           </h1>
-          <p className="text-sm text-text-secondary">{app.tagline}</p>
+          <p className="text-sm text-text-muted">{app.tagline}</p>
         </div>
         <a
           href={app.publicUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`rounded-md border border-border-default bg-bg-elevated px-3 py-1.5 text-xs transition-colors hover:border-border-accent ${app.accent.text}`}
+          className={`rounded-md border border-border-default bg-bg-elevated px-3 py-1.5 text-xs transition-colors hover:border-accent-nexus ${app.accent.text}`}
         >
           {app.playLabel}
         </a>
       </div>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
         <StatusDot status={view.status} />
         <span>{statusLabel(view.status)}</span>
         {view.stale && view.asOf && (

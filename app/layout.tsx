@@ -4,10 +4,26 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Arkalon Nexus',
+  metadataBase: new URL('https://nexus.rpsleague.fi'),
   description:
-    'Live, anonymous stats from the Arkalon universe: players, hours played and community milestones.',
+    'Live, anonymous stats for the Arkalon ecosystem: players, hours played, trends and milestones.',
   icons: {
-    icon: '/brand/nexus-emblem.svg'
+    icon: [
+      { url: '/brand/favicon.ico', sizes: '48x48' },
+      { url: '/brand/arkalon-nexus-icon-32.svg', type: 'image/svg+xml' }
+    ],
+    apple: '/brand/apple-touch-icon.png'
+  },
+  openGraph: {
+    title: 'Arkalon Nexus',
+    description: 'The Arkalon ecosystem in numbers.',
+    url: 'https://nexus.rpsleague.fi',
+    siteName: 'Arkalon Nexus',
+    images: [{ url: '/brand/og-image.png', width: 1200, height: 630 }]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/brand/og-image.png']
   }
 }
 

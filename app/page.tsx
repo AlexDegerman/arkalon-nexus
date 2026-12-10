@@ -22,7 +22,7 @@ export default async function OverviewPage() {
         <StatusChips chips={view.chips} />
 
         {!view.hasData ? (
-          <p className="text-sm text-text-secondary">
+          <p className="text-sm text-text-muted">
             Waiting for the first collection. Numbers appear here within a few
             minutes.
           </p>

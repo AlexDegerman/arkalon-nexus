@@ -4,7 +4,7 @@ import type { PulseLineView } from '@/types/stats'
 export function PulseFeed({ lines }: { lines: PulseLineView[] }) {
   if (lines.length === 0) {
     return (
-      <p className="text-xs text-text-secondary">
+      <p className="text-xs text-text-muted">
         No activity recorded in the last 24 hours.
       </p>
     )
@@ -14,7 +14,7 @@ export function PulseFeed({ lines }: { lines: PulseLineView[] }) {
     <ul className="flex flex-col gap-2">
       {lines.map((line) => (
         <li key={line.key} className="flex gap-3 text-sm">
-          <span className="w-20 shrink-0 font-mono text-xs text-text-secondary">
+          <span className="w-20 shrink-0 font-mono text-xs text-text-muted">
             {line.time}
           </span>
           <span className="text-text-primary">

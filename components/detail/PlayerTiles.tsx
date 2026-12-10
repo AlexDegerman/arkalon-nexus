@@ -14,9 +14,9 @@ function Tile({
 }) {
   return (
     <div className="rounded-lg border border-border-default bg-bg-elevated p-4">
-      <div className="text-xs text-text-secondary">{label}</div>
+      <div className="text-xs text-text-muted">{label}</div>
       <div className="mt-1 text-2xl font-semibold">{children}</div>
-      {note && <div className="mt-1 text-xs text-text-secondary">{note}</div>}
+      {note && <div className="mt-1 text-xs text-text-muted">{note}</div>}
     </div>
   )
 }

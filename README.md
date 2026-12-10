@@ -13,7 +13,7 @@ The public stats dashboard of the Arkalon ecosystem, which I independently desig
 | | |
 | --- | --- |
 | Role | Sole creator: architecture, design, AI direction, testing, deployment and operations |
-| Stack | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand 5, zod, PostgreSQL 17 |
+| Stack | Next.js 16, React 19, TypeScript, Tailwind CSS v4, zod, PostgreSQL 17 |
 | Engineering | Versioned cross-app stats contract, scheduled pull collection, hourly and daily snapshots, exact BigInt totals to 10^1000 |
 | Privacy | Aggregates only, no per-player data, small groups masked, no leaderboards |
 | Performance | Visitors never reach a game; pages read from a short in-memory memo |
@@ -53,7 +53,7 @@ The architecture follows a hub-and-satellite model:
 | Milestones | Celebrated only when a real total crosses a threshold. Milestones passed before tracking began are marked as such instead of getting a date |
 | App detail pages | 30-day trends, grouped totals, distributions and a plain-language definition for every number |
 
-Every number can be switched between suffix notation (1.2M) and scientific notation (1.2e6). Totals of one million and above use the same visual tier styling the games use. Pages refresh themselves while open.
+Large numbers use short suffixes (1.2M, 4.5Qa) up to 10^30 and switch to scientific notation (1.2e45) beyond that, with the exact value on hover. Totals of one million and above use the same visual tier styling the games use. Pages refresh themselves while open.
 
 ### What each app reports
 
@@ -119,7 +119,7 @@ Laboratories totals reach 10^1000, far beyond JavaScript's Number range. Large v
 | Framework | Next.js 16 App Router, React 19, TypeScript |
 | Rendering | Server-rendered pages, small client islands for numbers, notation and refresh |
 | Styling | Tailwind CSS v4, CSS variables |
-| State | One Zustand 5 store for the notation preference. Data never lives in client state |
+| State | No client state. Every number is rendered on the server |
 | Validation | zod schema for the shared stats contract |
 | Charts | Hand-written server-rendered SVG, no chart library |
 | Persistence | PostgreSQL 17 |

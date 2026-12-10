@@ -13,11 +13,11 @@ function Tile({
 }) {
   return (
     <div className="rounded-lg border border-border-default bg-bg-elevated p-4">
-      <div className="text-xs text-text-secondary">{label}</div>
+      <div className="text-xs text-text-muted">{label}</div>
       <div className="mt-1 text-2xl font-semibold text-text-primary">
         {children}
       </div>
-      {note && <div className="mt-1 text-xs text-text-secondary">{note}</div>}
+      {note && <div className="mt-1 text-xs text-text-muted">{note}</div>}
     </div>
   )
 }
@@ -50,7 +50,7 @@ export function HeroRow({ hero }: { hero: HeroView }) {
         }
       >
         {hero.collectiveHours === null ? (
-          <span className="text-text-secondary">n/a</span>
+          <span className="text-text-muted">n/a</span>
         ) : (
           <BigValue value={hero.collectiveHours} kind="seconds" />
         )}

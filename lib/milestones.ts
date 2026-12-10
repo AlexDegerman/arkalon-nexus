@@ -107,9 +107,7 @@ async function recordForDef(def: MilestoneDef, value: bigint): Promise<void> {
       def.scope,
       def.metricKey,
       crossed.map((rung) => rung.toString()),
-      crossed.map((rung) =>
-        def.template.replace('{n}', formatCount(rung, 'suffix'))
-      ),
+      crossed.map((rung) => def.template.replace('{n}', formatCount(rung))),
       backfilled
     ]
   )

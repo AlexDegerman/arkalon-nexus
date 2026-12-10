@@ -4,7 +4,7 @@ import type { MilestoneView } from '@/types/stats'
 export function MilestoneList({ milestones }: { milestones: MilestoneView[] }) {
   if (milestones.length === 0) {
     return (
-      <p className="text-xs text-text-secondary">No milestones reached yet.</p>
+      <p className="text-xs text-text-muted">No milestones reached yet.</p>
     )
   }
 
@@ -16,7 +16,7 @@ export function MilestoneList({ milestones }: { milestones: MilestoneView[] }) {
           className="flex items-baseline justify-between gap-3 text-sm"
         >
           <span className="text-text-primary">{milestone.label}</span>
-          <span className="shrink-0 text-xs text-text-secondary">
+          <span className="shrink-0 text-xs text-text-muted">
             {milestone.backfilled
               ? 'Before tracking began'
               : formatUtcShortDate(new Date(milestone.observedAt))}

@@ -44,7 +44,7 @@ export default async function AppDetailPage({ params }: PageProps) {
         <DetailHeader view={view} />
 
         {!view.hasData ? (
-          <p className="text-sm text-text-secondary">
+          <p className="text-sm text-text-muted">
             No data collected for this app yet.
           </p>
         ) : (

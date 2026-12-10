@@ -1,8 +1,9 @@
 import { TIER_THRESHOLDS } from '@/constants/tiers'
 
-export type NotationMode = 'suffix' | 'scientific'
-
 const DECIMAL_PRECISION = 2
+
+// Suffixes stay readable up to No (10^30), larger values switch to scientific
+const SCIENTIFIC_FROM = 10n ** 33n
 
 const LOG10_2 = Math.LOG10E * Math.LN2
 
@@ -18,52 +19,7 @@ export function bigIntLog10(value: bigint): number {
   return Math.log10(topBits) + remainingBits * LOG10_2
 }
 
-// Compact suffix notation using short tier symbols across all 57 tiers
 const COMPACT_TIERS: readonly [bigint, string][] = [
-  [10n ** 162n, 'Tqgs'],
-  [10n ** 159n, 'Dqgs'],
-  [10n ** 156n, 'Uqgs'],
-  [10n ** 153n, 'Qg'],
-  [10n ** 150n, 'Noqg'],
-  [10n ** 147n, 'Ocqg'],
-  [10n ** 144n, 'Spqg'],
-  [10n ** 141n, 'Sxqg'],
-  [10n ** 138n, 'Qnqg'],
-  [10n ** 135n, 'Qqg'],
-  [10n ** 132n, 'Tqg'],
-  [10n ** 129n, 'Dqg'],
-  [10n ** 126n, 'Uqg'],
-  [10n ** 123n, 'Qag'],
-  [10n ** 120n, 'Ntg'],
-  [10n ** 117n, 'Otg'],
-  [10n ** 114n, 'Stg'],
-  [10n ** 111n, 'Str'],
-  [10n ** 108n, 'Qntr'],
-  [10n ** 105n, 'Qtr'],
-  [10n ** 102n, 'Ttr'],
-  [10n ** 99n, 'Dtr'],
-  [10n ** 96n, 'Utr'],
-  [10n ** 93n, 'Trg'],
-  [10n ** 90n, 'Nvg'],
-  [10n ** 87n, 'Ovg'],
-  [10n ** 84n, 'Spv'],
-  [10n ** 81n, 'Svg'],
-  [10n ** 78n, 'Qiv'],
-  [10n ** 75n, 'Qvg'],
-  [10n ** 72n, 'Tvg'],
-  [10n ** 69n, 'Dvg'],
-  [10n ** 66n, 'Uvg'],
-  [10n ** 63n, 'Vg'],
-  [10n ** 60n, 'Nod'],
-  [10n ** 57n, 'Ocd'],
-  [10n ** 54n, 'Spd'],
-  [10n ** 51n, 'Sxd'],
-  [10n ** 48n, 'Qid'],
-  [10n ** 45n, 'Qad'],
-  [10n ** 42n, 'Td'],
-  [10n ** 39n, 'Dd'],
-  [10n ** 36n, 'Ud'],
-  [10n ** 33n, 'Dc'],
   [10n ** 30n, 'No'],
   [10n ** 27n, 'Oc'],
   [10n ** 24n, 'Sp'],
@@ -76,19 +32,14 @@ const COMPACT_TIERS: readonly [bigint, string][] = [
   [1_000n, 'K']
 ]
 
-export function formatCompact(value: bigint, notation: NotationMode): string {
+export function formatCompact(value: bigint): string {
   if (value <= 0n) return '0'
-  if (value === 0n) return '0'
-
-  if (notation === 'scientific' || value >= 10n ** 168n) {
-    return formatScientific(value)
-  }
+  if (value >= SCIENTIFIC_FROM) return formatScientific(value)
 
   for (const [threshold, symbol] of COMPACT_TIERS) {
     if (value >= threshold) {
       const whole = value / threshold
-      // No decimal when whole part is 100+ (e.g. "123Qg", "500Vg")
-      if (whole >= 1_000n) return formatScientific(value)
+      // No decimal when whole part is 100+ (e.g. "123Qa", "500Sx")
       if (whole >= 100n) return `${whole}${symbol}`
       // One decimal place for values under 100x the threshold
       const unit = threshold / 10n
@@ -127,19 +78,13 @@ export function getAmountColor(value: bigint): string {
   return ''
 }
 
-// Formats a Unix ms timestamp to a locale time string
-export function formatDateTime(timestamp: number): string {
-  return new Date(timestamp).toLocaleTimeString(undefined, {
-    hour: '2-digit',
-    minute: '2-digit'
-  })
+export function formatExact(value: bigint): string {
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 
-export function formatCount(value: bigint, notation: NotationMode): string {
-  if (value < 1_000_000n) {
-    return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  }
-  return formatCompact(value, notation)
+export function formatCount(value: bigint): string {
+  if (value < 1_000_000n) return formatExact(value)
+  return formatCompact(value)
 }
 
 export function parseBigInt(value: string): bigint {

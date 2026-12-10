@@ -37,7 +37,7 @@ export function PlaytimeSplit({ shares }: { shares: PlaytimeShareView[] }) {
             />
             <span className="text-text-primary">{APPS[share.slug].name}</span>
             <BigValue value={share.hours} kind="seconds" />
-            <span className="font-mono text-text-secondary">
+            <span className="font-mono text-text-muted">
               {(share.share * 100).toFixed(1)}%
             </span>
           </li>

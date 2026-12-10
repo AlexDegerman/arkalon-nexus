@@ -9,7 +9,7 @@ const LABELS: Record<AppStatus, string> = {
 const SHAPES: Record<AppStatus, string> = {
   online: 'bg-status-success',
   degraded: 'bg-status-warning',
-  offline: 'border-2 border-status-error'
+  offline: 'border-2 border-status-fail'
 }
 
 export function statusLabel(status: AppStatus): string {

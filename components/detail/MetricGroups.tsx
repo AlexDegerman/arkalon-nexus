@@ -14,7 +14,7 @@ export function MetricGroups({ groups }: { groups: MetricGroupView[] }) {
                 key={metric.key}
                 className="rounded-lg border border-border-default bg-bg-elevated p-4"
               >
-                <dt className="text-xs text-text-secondary">{metric.label}</dt>
+                <dt className="text-xs text-text-muted">{metric.label}</dt>
                 <dd className="mt-1 text-xl font-semibold">
                   <BigValue value={metric.value} kind={metric.kind} />
                 </dd>

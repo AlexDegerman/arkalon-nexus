@@ -32,7 +32,7 @@ export function DistributionBars({
                   key={bucket.key}
                   className="grid grid-cols-[6rem_1fr_4rem] items-center gap-3 text-xs"
                 >
-                  <span className="truncate text-text-secondary">
+                  <span className="truncate text-text-muted">
                     {bucket.label}
                   </span>
                   <span className="h-2 overflow-hidden rounded-full bg-bg-base">
