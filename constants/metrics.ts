@@ -161,7 +161,8 @@ export const APP_METRICS: Record<AppSlug, AppMetricConfig> = {
         label: 'Matches',
         group: 'play',
         kind: 'count',
-        definition: 'Matches run in RPS League.'
+        definition:
+          'Matches run in RPS League. Matches before December 10, 2026 are estimated at one every 5 seconds, since older match records are not kept.'
       },
       predictions_total: {
         label: 'Predictions',

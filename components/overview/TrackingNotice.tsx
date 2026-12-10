@@ -24,10 +24,11 @@ export function TrackingNotice({ asOf }: { asOf: string | null }) {
     <p className="panel flex items-start gap-2 px-3 py-2 text-xs text-text-muted sm:px-4">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent-nexus" />
       <span>
-        Nexus started recording on {startLabel}. Players, matches, puzzles and
-        Labs and Daily playtime include each app&apos;s full history. RPS League
-        playtime and Arkalon AI questions count from that day, and the charts
-        and pulse fill in as the days pass.
+        Nexus started recording on {startLabel}. Players, puzzles and Labs and
+        Daily playtime include each app&apos;s full history. RPS League matches
+        before that day are estimated, RPS League playtime and Arkalon AI
+        questions count from that day, and the charts and pulse fill in as the
+        days pass.
       </span>
     </p>
   )
