@@ -36,12 +36,9 @@ export function BigValue({
   }
 
   return (
-    <span
-      title={title}
-      className={`font-mono tabular-nums ${tier} ${className}`}
-    >
+    <span title={title} className={`font-mono tabular-nums ${className}`}>
       <span key={text} className="animate-value-fade inline-block">
-        {text}
+        {tier ? <span className={tier}>{text}</span> : text}
       </span>
       {kind === 'seconds' && <span className="ml-1 text-text-muted">h</span>}
     </span>

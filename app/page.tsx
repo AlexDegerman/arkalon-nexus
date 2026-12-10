@@ -1,12 +1,9 @@
 import { Header } from '@/components/layout/Header'
-import { StatusChips } from '@/components/layout/StatusChips'
 import { AppCard } from '@/components/overview/AppCard'
 import { HeroRow } from '@/components/overview/HeroRow'
 import { MilestoneList } from '@/components/overview/MilestoneList'
-import { PlaytimeSplit } from '@/components/overview/PlaytimeSplit'
 import { PulseFeed } from '@/components/overview/PulseFeed'
 import { AutoRefresh } from '@/components/ui/AutoRefresh'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import { getOverview } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
@@ -17,38 +14,31 @@ export default async function OverviewPage() {
   return (
     <>
       <AutoRefresh />
-      <Header updatedAt={view.updatedAt} />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-24">
-        <StatusChips chips={view.chips} />
-
+      <Header updatedAt={view.updatedAt} chips={view.chips} />
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20">
         {!view.hasData ? (
-          <p className="text-sm text-text-muted">
+          <p className="panel p-4 text-sm text-text-muted">
             Waiting for the first collection. Numbers appear here within a few
             minutes.
           </p>
         ) : (
           <>
-            {view.hero && <HeroRow hero={view.hero} />}
-            <PlaytimeSplit shares={view.playtimeSplit} />
-
-            <section>
-              <SectionTitle>Apps</SectionTitle>
-              <div className="grid gap-4 md:grid-cols-2">
+            {view.hero && (
+              <HeroRow hero={view.hero} shares={view.playtimeSplit} />
+            )}
+            <div className="grid gap-4 lg:grid-cols-3">
+              <section
+                aria-label="Apps"
+                className="grid gap-4 sm:grid-cols-2 lg:col-span-2"
+              >
                 {view.cards.map((card) => (
                   <AppCard key={card.slug} card={card} />
                 ))}
-              </div>
-            </section>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              <section>
-                <SectionTitle>Pulse, last 24 hours</SectionTitle>
+              </section>
+              <div className="flex flex-col gap-4">
                 <PulseFeed lines={view.pulse} />
-              </section>
-              <section>
-                <SectionTitle>Milestones</SectionTitle>
                 <MilestoneList milestones={view.milestones} />
-              </section>
+              </div>
             </div>
           </>
         )}

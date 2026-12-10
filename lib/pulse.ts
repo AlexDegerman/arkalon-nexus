@@ -58,6 +58,7 @@ export function buildPulse(
         at,
         line: {
           key: `${def.app}-${index}-${at}`,
+          app: def.app,
           time: `${formatUtcClock(current.bucket)} UTC`,
           prefix,
           delta: delta.toString(),

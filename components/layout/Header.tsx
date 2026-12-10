@@ -1,37 +1,44 @@
-import Link from 'next/link'
-import { formatUtcClock } from '@/lib/format'
 import Image from 'next/image'
+import Link from 'next/link'
+import { StatusChips } from '@/components/layout/StatusChips'
+import { formatUtcClock } from '@/lib/format'
+import type { AppChipView } from '@/types/stats'
 
-function Emblem() {
-  return (
-    <Image
-      src="/brand/arkalon-nexus-emblem.svg"
-      alt=""
-      width={32}
-      height={32}
-      className="size-8 shrink-0"
-      priority
-    />
-  )
+interface HeaderProps {
+  updatedAt: string | null
+  chips?: AppChipView[]
 }
 
-export function Header({ updatedAt }: { updatedAt: string | null }) {
+export function Header({ updatedAt, chips }: HeaderProps) {
   return (
-    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6">
-      <Link href="/" className="flex items-center gap-3">
-        <Emblem />
-        <span className="flex flex-col">
-          <span className="title-nexus text-xl font-bold">Arkalon Nexus</span>
-          <span className="text-xs text-text-muted">
-            The Arkalon ecosystem in numbers
+    <>
+      <div aria-hidden="true" className="nexus-bg" />
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pt-6 pb-5">
+        <Link href="/" className="flex items-center gap-3">
+          <Image
+            src="/brand/arkalon-nexus-emblem.svg"
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 shrink-0"
+            preload
+          />
+          <span className="flex flex-col gap-0.5">
+            <span className="title-nexus text-xl font-extrabold tracking-[0.18em] uppercase sm:text-2xl">
+              Arkalon Nexus
+            </span>
+            <span className="label-mono">The Arkalon ecosystem in numbers</span>
           </span>
-        </span>
-      </Link>
-      {updatedAt && (
-        <span className="font-mono text-xs text-text-muted">
-          Updated {formatUtcClock(new Date(updatedAt))} UTC
-        </span>
-      )}
-    </header>
+        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {chips && <StatusChips chips={chips} />}
+          {updatedAt && (
+            <span className="pill text-text-muted">
+              Updated {formatUtcClock(new Date(updatedAt))} UTC
+            </span>
+          )}
+        </div>
+      </header>
+    </>
   )
 }

@@ -7,8 +7,8 @@ const LABELS: Record<AppStatus, string> = {
 }
 
 const SHAPES: Record<AppStatus, string> = {
-  online: 'bg-status-success',
-  degraded: 'bg-status-warning',
+  online: 'bg-status-success shadow-[0_0_8px_var(--color-status-success)]',
+  degraded: 'bg-status-warning shadow-[0_0_8px_var(--color-status-warning)]',
   offline: 'border-2 border-status-fail'
 }
 

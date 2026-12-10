@@ -2,7 +2,8 @@ import { barRects, type ChartSize } from '@/lib/chartScale'
 import { ChartDates, ChartEmpty } from '@/components/charts/ChartParts'
 import type { ChartPoint } from '@/types/stats'
 
-const SIZES: Record<'sm' | 'lg', { box: ChartSize; height: string }> = {
+const SIZES: Record<'xs' | 'sm' | 'lg', { box: ChartSize; height: string }> = {
+  xs: { box: { width: 300, height: 36 }, height: 'h-9' },
   sm: { box: { width: 300, height: 64 }, height: 'h-16' },
   lg: { box: { width: 600, height: 160 }, height: 'h-40' }
 }
@@ -12,7 +13,7 @@ interface BarChartProps {
   label: string
   accentClass: string
   unit: string
-  size?: 'sm' | 'lg'
+  size?: 'xs' | 'sm' | 'lg'
   showDates?: boolean
 }
 

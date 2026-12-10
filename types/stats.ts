@@ -98,6 +98,7 @@ export interface AppCardView {
 
 export interface PulseLineView {
   key: string
+  app: string
   time: string
   prefix: string
   delta: string
