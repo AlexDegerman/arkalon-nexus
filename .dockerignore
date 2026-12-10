@@ -1,0 +1,12 @@
+node_modules
+_nm_front
+.next
+.git
+.env
+.env.local
+*.log
+coverage
+.vscode
+*.gif
+*.mp4
+*.md

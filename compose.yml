@@ -1,0 +1,21 @@
+services:
+  arkalon-nexus:
+    image: arkalon-nexus:${DEPLOY_SHA:-latest}
+    container_name: arkalon-nexus
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - proxy-net
+      - db-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  proxy-net:
+    external: true
+  db-net:
+    external: true
