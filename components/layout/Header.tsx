@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import type { AppSlug } from '@/constants/apps'
 import { StatusChips } from '@/components/layout/StatusChips'
 import { formatUtcClock } from '@/lib/format'
 import type { AppChipView } from '@/types/stats'
@@ -7,9 +8,10 @@ import type { AppChipView } from '@/types/stats'
 interface HeaderProps {
   updatedAt: string | null
   chips?: AppChipView[]
+  active?: AppSlug
 }
 
-export function Header({ updatedAt, chips }: HeaderProps) {
+export function Header({ updatedAt, chips, active }: HeaderProps) {
   return (
     <>
       <div aria-hidden="true" className="nexus-bg" />
@@ -31,7 +33,7 @@ export function Header({ updatedAt, chips }: HeaderProps) {
           </span>
         </Link>
         <div className="flex flex-wrap items-center gap-2">
-          {chips && <StatusChips chips={chips} />}
+          {chips && <StatusChips chips={chips} active={active} />}
           {updatedAt && (
             <span className="pill text-text-muted">
               Updated {formatUtcClock(new Date(updatedAt))} UTC

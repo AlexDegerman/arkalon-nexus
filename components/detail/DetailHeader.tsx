@@ -13,6 +13,14 @@ export function DetailHeader({ view }: { view: DetailView }) {
 
   return (
     <section className="panel app-card flex flex-wrap items-center gap-4 p-4">
+      <Link
+        href="/"
+        aria-label="Back to overview"
+        title="Back to overview"
+        className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border-default text-text-muted transition-colors hover:border-(--glow) hover:text-(--glow)"
+      >
+        <ChevronLeft className="size-5" />
+      </Link>
       <Image
         src={look.icon}
         alt=""
@@ -21,13 +29,6 @@ export function DetailHeader({ view }: { view: DetailView }) {
         className="size-12 shrink-0 rounded-xl"
       />
       <div className="min-w-0 flex-1">
-        <Link
-          href="/"
-          className="label-mono inline-flex items-center gap-1 transition-colors hover:text-text-primary"
-        >
-          <ChevronLeft className="size-3" />
-          All apps
-        </Link>
         <h1 className="truncate text-xl font-extrabold tracking-[0.14em] uppercase">
           <span className={look.titleClass}>{app.name}</span>
         </h1>

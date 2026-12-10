@@ -12,7 +12,7 @@ import { MetricGroups } from '@/components/detail/MetricGroups'
 import { PlayerTiles } from '@/components/detail/PlayerTiles'
 import { Header } from '@/components/layout/Header'
 import { AutoRefresh } from '@/components/ui/AutoRefresh'
-import { getAppDetail } from '@/lib/queries'
+import { getAppDetail, getOverview } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
 
@@ -52,14 +52,17 @@ export default async function AppDetailPage({ params }: PageProps) {
   const slug = toAppSlug((await params).slug)
   if (!slug) notFound()
 
-  const view = await getAppDetail(slug)
+  const [view, overview] = await Promise.all([
+    getAppDetail(slug),
+    getOverview()
+  ])
   const glow = APP_STYLES[slug].glow
   const unit = view.activityTitle.startsWith('Hours') ? 'hours' : 'new players'
 
   return (
     <>
       <AutoRefresh />
-      <Header updatedAt={view.asOf} />
+      <Header updatedAt={view.asOf} chips={overview.chips} active={slug} />
       <main
         className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20"
         style={{ '--glow': glow } as CSSProperties}
