@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { ArkalonNetworkWidget } from '@/components/ui/ArkalonNetworkWidget'
 import './globals.css'
+import { MusicPlayer } from '@/components/layout/MusicPlayer'
 
 export const metadata: Metadata = {
   title: 'Arkalon Nexus',
@@ -53,6 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen min-w-80 bg-bg-base font-sans text-sm text-text-primary antialiased">
+        <MusicPlayer />
         {children}
         <div className="fixed right-4 bottom-4 z-30 [&_.top-full]:top-auto [&_.top-full]:bottom-full [&_.top-full]:mt-0 [&_.top-full]:mb-2">
           <ArkalonNetworkWidget theme="dark" />

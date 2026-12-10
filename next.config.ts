@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   agentRules: false,
+  devIndicators: false,
   experimental: {
     agentUpgrade: false
   },
