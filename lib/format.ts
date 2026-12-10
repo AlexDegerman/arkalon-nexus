@@ -1,4 +1,5 @@
 import { TIER_THRESHOLDS } from '@/constants/tiers'
+import { TierThreshold } from '@/types/tiers'
 
 const DECIMAL_PRECISION = 2
 
@@ -65,14 +66,13 @@ function formatScientific(value: bigint): string {
   return `${mantissa}e${exp}`
 }
 
-export function getAmountColor(value: bigint): string {
-  if (!TIER_THRESHOLDS.length) return ''
-
+export function getAmountColor(
+  value: bigint,
+  ladder: readonly TierThreshold[] = TIER_THRESHOLDS
+): string {
   // Highest threshold matching takes precedence
-  for (let i = 0; i < TIER_THRESHOLDS.length; i++) {
-    if (value >= TIER_THRESHOLDS[i].min) {
-      return TIER_THRESHOLDS[i].cls
-    }
+  for (const tier of ladder) {
+    if (value >= tier.min) return tier.cls
   }
 
   return ''

@@ -1,4 +1,5 @@
 import type { MetricKind } from '@/constants/metrics'
+import { TIER_THRESHOLDS, COUNT_TIERS } from '@/constants/tiers'
 import {
   formatCount,
   formatExact,
@@ -6,7 +7,7 @@ import {
   parseBigInt
 } from '@/lib/format'
 
-const TIER_MIN = 1_000_000n
+const EXACT_TITLE_MIN = 1_000_000n
 const EXACT_TITLE_MAX = 10n ** 33n
 
 interface BigValueProps {
@@ -27,12 +28,14 @@ export function BigValue({
   if (kind !== 'decimal') {
     const amount = parseBigInt(value)
     text = formatCount(amount)
-    if (amount >= TIER_MIN && amount < EXACT_TITLE_MAX) {
+    if (amount >= EXACT_TITLE_MIN && amount < EXACT_TITLE_MAX) {
       title = formatExact(amount)
     }
-    if (kind === 'bigint' && amount >= TIER_MIN) {
-      tier = getAmountColor(amount)
-    }
+    // Game currencies keep the Labs ladder; counts and hours use the compressed one
+    tier = getAmountColor(
+      amount,
+      kind === 'bigint' ? TIER_THRESHOLDS : COUNT_TIERS
+    )
   }
 
   return (

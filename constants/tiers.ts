@@ -62,3 +62,27 @@ export const TIER_THRESHOLDS: readonly TierThreshold[] = [
   { label: '10 Thousand', cls: 'g-k2', min: 10_000n },
   { label: 'Thousand', cls: 'g-k1', min: 1_000n }
 ]
+
+// Compressed ladder for counts, hours and players. Reuses the Labs tier
+// classes, but climbs on a 10, 25, 50 scale since small numbers are milestones here.
+// Highest threshold first, matching TIER_THRESHOLDS.
+export const COUNT_TIERS: readonly TierThreshold[] = [
+  { label: '100 Million', cls: 'g-tqgs', min: 100_000_000n },
+  { label: '10 Million', cls: 'g-dqgs', min: 10_000_000n },
+  { label: 'Million', cls: 'g-qg', min: 1_000_000n },
+  { label: '500 Thousand', cls: 'g-qag', min: 500_000n },
+  { label: '250 Thousand', cls: 'g-trg', min: 250_000n },
+  { label: '100 Thousand', cls: 'g-vg', min: 100_000n },
+  { label: '50 Thousand', cls: 'g-dc', min: 50_000n },
+  { label: '25 Thousand', cls: 'g-qi', min: 25_000n },
+  { label: '10 Thousand', cls: 'g-t', min: 10_000n },
+  { label: '5 Thousand', cls: 'g-b3', min: 5_000n },
+  { label: '2.5 Thousand', cls: 'g-b2', min: 2_500n },
+  { label: 'Thousand', cls: 'g-b1', min: 1_000n },
+  { label: '500', cls: 'g-m3', min: 500n },
+  { label: '250', cls: 'g-m2', min: 250n },
+  { label: '100', cls: 'g-m1', min: 100n },
+  { label: '50', cls: 'g-k3', min: 50n },
+  { label: '25', cls: 'g-k2', min: 25n },
+  { label: '10', cls: 'g-k1', min: 10n }
+]
