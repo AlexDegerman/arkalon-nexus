@@ -1,0 +1,69 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+concurrency:
+  group: nexus-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get short SHA
+        id: sha
+        run: echo "short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      # Only project files are sent, so server-managed .env is never touched
+      - name: Sync source to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: 'app,components,constants,hooks,lib,types,public,package.json,package-lock.json,next.config.ts,tsconfig.json,Dockerfile,compose.yml,.dockerignore'
+          target: /opt/arkalon/arkalon-nexus
+          rm: false
+
+      - name: Build and restart on VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd /opt/arkalon/arkalon-nexus
+            export DEPLOY_SHA="${{ steps.sha.outputs.short }}"
+
+            echo "Building image for commit: ${DEPLOY_SHA}"
+            docker build -t "arkalon-nexus:${DEPLOY_SHA}" -t "arkalon-nexus:latest" .
+
+            echo "Restarting container with new image..."
+            DEPLOY_SHA="${DEPLOY_SHA}" docker compose up -d --force-recreate
+
+            echo "Probing /api/health..."
+            for i in $(seq 1 12); do
+              if docker exec arkalon-nexus node -e "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"; then
+                echo "Healthy after probe ${i}"
+                docker image prune -f
+                echo "Deployment of ${DEPLOY_SHA} complete and healthy!"
+                exit 0
+              fi
+              sleep 5
+            done
+
+            echo "Health probe failed"
+            docker logs --tail 50 arkalon-nexus
+            exit 1
