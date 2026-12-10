@@ -9,24 +9,29 @@ import type { HeroView, PlaytimeShareView } from '@/types/stats'
 function Tile({
   icon,
   label,
+  short,
   footer,
   children
 }: {
   icon: ReactNode
   label: string
+  short: string
   footer?: ReactNode
   children: ReactNode
 }) {
   return (
-    <div className="panel flex flex-col gap-2 p-4">
-      <div className="label-mono flex items-center gap-2">
-        <span className="text-accent-nexus">{icon}</span>
-        {label}
+    <div className="panel flex min-w-0 flex-col gap-1.5 p-3 sm:gap-2 sm:p-4">
+      <div className="label-mono flex items-center gap-1.5 sm:gap-2">
+        <span className="shrink-0 text-accent-nexus">{icon}</span>
+        <span className="truncate sm:hidden">{short}</span>
+        <span className="hidden truncate sm:inline">{label}</span>
       </div>
-      <div className="num-glow text-2xl font-bold text-text-primary sm:text-3xl">
+      <div className="num-glow text-xl font-bold text-text-primary sm:text-3xl">
         {children}
       </div>
-      {footer && <div className="text-xs text-text-muted">{footer}</div>}
+      {footer && (
+        <div className="text-[11px] text-text-muted sm:text-xs">{footer}</div>
+      )}
     </div>
   )
 }
@@ -56,7 +61,7 @@ function SplitBar({ shares }: { shares: PlaytimeShareView[] }) {
           />
         ))}
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px]">
+      <div className="flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[9px] sm:gap-x-3 sm:text-[10px]">
         {shares.map((share) => (
           <span key={share.slug} className="flex items-center gap-1">
             <span
@@ -83,11 +88,12 @@ export function HeroRow({ hero, shares }: HeroRowProps) {
   return (
     <section
       aria-label="Ecosystem totals"
-      className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
     >
       <Tile
         icon={<Users className="size-3.5" />}
         label="Unique players"
+        short="Players"
         footer={
           hero.newPlayers7d !== null && (
             <>
@@ -101,6 +107,7 @@ export function HeroRow({ hero, shares }: HeroRowProps) {
       <Tile
         icon={<Clock className="size-3.5" />}
         label="Hours played"
+        short="Hours"
         footer={
           <div className="flex flex-col gap-1.5">
             {partial && (
@@ -118,12 +125,17 @@ export function HeroRow({ hero, shares }: HeroRowProps) {
           <BigValue value={hero.collectiveHours} kind="seconds" />
         )}
       </Tile>
-      <Tile icon={<Gamepad2 className="size-3.5" />} label="Games live">
+      <Tile
+        icon={<Gamepad2 className="size-3.5" />}
+        label="Games live"
+        short="Games"
+      >
         <span className="font-mono tabular-nums">{hero.gamesLive}</span>
       </Tile>
       <Tile
         icon={<CalendarDays className="size-3.5" />}
         label="Days since launch"
+        short="Days live"
         footer={`Since ${formatUtcMonthYear(FIRST_LAUNCH_DATE)}`}
       >
         <span className="font-mono tabular-nums">

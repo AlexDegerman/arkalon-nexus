@@ -15,7 +15,7 @@ export default async function OverviewPage() {
     <>
       <AutoRefresh />
       <Header updatedAt={view.updatedAt} chips={view.chips} />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-3 pb-20 sm:gap-4 sm:px-4">
         {!view.hasData ? (
           <p className="panel p-4 text-sm text-text-muted">
             Waiting for the first collection. Numbers appear here within a few
@@ -26,10 +26,10 @@ export default async function OverviewPage() {
             {view.hero && (
               <HeroRow hero={view.hero} shares={view.playtimeSplit} />
             )}
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
               <section
                 aria-label="Apps"
-                className="grid gap-4 sm:grid-cols-2 lg:col-span-2"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-2"
               >
                 {view.cards.map((card) => (
                   <AppCard key={card.slug} card={card} />

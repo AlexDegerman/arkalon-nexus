@@ -27,7 +27,7 @@ export function PulseFeed({ lines }: { lines: PulseLineView[] }) {
   return (
     <section
       aria-label="Pulse"
-      className="panel relative flex min-h-64 flex-1 flex-col p-4"
+      className="panel relative flex min-h-56 flex-1 flex-col p-3 sm:min-h-64 sm:p-4"
     >
       <header className="mb-3 flex items-center justify-between">
         <h2 className="label-mono flex items-center gap-2 text-accent-nexus">

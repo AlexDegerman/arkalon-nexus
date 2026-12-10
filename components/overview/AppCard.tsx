@@ -36,7 +36,7 @@ export function AppCard({ card }: { card: AppCardView }) {
 
   return (
     <article
-      className="panel app-card flex flex-col gap-3 p-4"
+      className="panel app-card flex min-w-0 flex-col gap-3 p-3 sm:p-4"
       style={glowStyle}
     >
       <header className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export function AppCard({ card }: { card: AppCardView }) {
           alt=""
           width={36}
           height={36}
-          className="size-9 shrink-0 rounded-lg"
+          className="size-8 shrink-0 rounded-lg sm:size-9"
         />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-extrabold tracking-[0.12em] uppercase">
@@ -60,7 +60,7 @@ export function AppCard({ card }: { card: AppCardView }) {
         </div>
         <span className="label-mono flex shrink-0 items-center gap-1.5">
           <StatusDot status={card.status} />
-          {statusLabel(card.status)}
+          <span className="hidden sm:inline">{statusLabel(card.status)}</span>
         </span>
       </header>
 

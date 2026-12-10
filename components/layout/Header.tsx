@@ -15,28 +15,37 @@ export function Header({ updatedAt, chips, active }: HeaderProps) {
   return (
     <>
       <div aria-hidden="true" className="nexus-bg" />
-      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pt-6 pb-5">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-3 pt-4 pb-3 sm:px-4 sm:pt-6 sm:pb-5">
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/brand/arkalon-nexus-emblem.svg"
             alt=""
             width={40}
             height={40}
-            className="size-10 shrink-0"
+            className="size-9 shrink-0 sm:size-10"
             preload
           />
           <span className="flex flex-col gap-0.5">
-            <span className="title-nexus text-xl font-extrabold tracking-[0.18em] uppercase sm:text-2xl">
+            <span className="title-nexus text-lg font-extrabold tracking-[0.16em] uppercase sm:text-2xl sm:tracking-[0.18em]">
               Arkalon Nexus
             </span>
-            <span className="label-mono">The Arkalon ecosystem in numbers</span>
+            <span className="label-mono hidden sm:inline">
+              The Arkalon ecosystem in numbers
+            </span>
+            {updatedAt && (
+              <span className="label-mono sm:hidden">
+                Updated {formatUtcClock(new Date(updatedAt))} UTC
+              </span>
+            )}
           </span>
         </Link>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2">
           {chips && <StatusChips chips={chips} active={active} />}
           {updatedAt && (
-            <span className="pill text-text-muted">
-              Updated {formatUtcClock(new Date(updatedAt))} UTC
+            <span className="hidden sm:inline-flex">
+              <span className="pill text-text-muted">
+                Updated {formatUtcClock(new Date(updatedAt))} UTC
+              </span>
             </span>
           )}
         </div>

@@ -1248,3 +1248,16 @@ a.pill:hover {
 .nexus-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--color-accent-nexus);
 }
+
+/* Phone sizing for pills and mono labels */
+@media (max-width: 639px) {
+  .pill {
+    gap: 0.3rem;
+    padding: 0.25rem 0.45rem;
+    letter-spacing: 0.1em;
+  }
+
+  .label-mono {
+    letter-spacing: 0.1em;
+  }
+}

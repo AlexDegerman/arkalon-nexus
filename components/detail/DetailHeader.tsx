@@ -12,12 +12,12 @@ export function DetailHeader({ view }: { view: DetailView }) {
   const look = APP_STYLES[view.slug]
 
   return (
-    <section className="panel app-card flex flex-wrap items-center gap-4 p-4">
+    <section className="panel app-card flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-4">
       <Link
         href="/"
         aria-label="Back to overview"
         title="Back to overview"
-        className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border-default text-text-muted transition-colors hover:border-(--glow) hover:text-(--glow)"
+        className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border-default text-text-muted transition-colors hover:border-(--glow) hover:text-(--glow) sm:size-10"
       >
         <ChevronLeft className="size-5" />
       </Link>
@@ -26,10 +26,10 @@ export function DetailHeader({ view }: { view: DetailView }) {
         alt=""
         width={48}
         height={48}
-        className="size-12 shrink-0 rounded-xl"
+        className="size-10 shrink-0 rounded-xl sm:size-12"
       />
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-xl font-extrabold tracking-[0.14em] uppercase">
+        <h1 className="truncate text-base font-extrabold tracking-[0.14em] uppercase sm:text-xl">
           <span className={look.titleClass}>{app.name}</span>
         </h1>
         <p className="truncate text-xs text-text-muted">{app.tagline}</p>

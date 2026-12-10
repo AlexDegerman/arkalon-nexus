@@ -11,7 +11,7 @@ interface StatusChipsProps {
 
 export function StatusChips({ chips, active }: StatusChipsProps) {
   return (
-    <nav aria-label="Apps" className="flex flex-wrap gap-2">
+    <nav aria-label="Apps" className="flex flex-wrap gap-1.5 sm:gap-2">
       {chips.map((chip) => {
         const status = statusLabel(chip.status)
         const isActive = chip.slug === active

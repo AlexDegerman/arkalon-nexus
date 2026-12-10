@@ -13,15 +13,15 @@ function Tile({
   children: ReactNode
 }) {
   return (
-    <div className="panel flex min-w-0 flex-col gap-1 p-3">
-      <div title={label} className="label-mono truncate">
+    <div className="panel flex min-w-0 flex-col gap-1 p-2.5 sm:p-3">
+      <div title={label} className="label-mono line-clamp-2 leading-tight">
         {label}
       </div>
-      <div className="num-glow truncate text-xl font-bold text-text-primary">
+      <div className="num-glow mt-auto truncate text-lg font-bold text-text-primary sm:text-xl">
         {children}
       </div>
       {note && (
-        <div className="truncate text-[10px] text-text-muted">{note}</div>
+        <div className="text-[10px] leading-tight text-text-muted">{note}</div>
       )}
     </div>
   )
@@ -36,7 +36,7 @@ export function PlayerTiles({ players, playtime }: PlayerTilesProps) {
   return (
     <section
       aria-label="Players"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6"
     >
       {players.map((field) => (
         <Tile key={field.key} label={field.label}>

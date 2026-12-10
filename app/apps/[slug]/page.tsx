@@ -64,7 +64,7 @@ export default async function AppDetailPage({ params }: PageProps) {
       <AutoRefresh />
       <Header updatedAt={view.asOf} chips={overview.chips} active={slug} />
       <main
-        className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20"
+        className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-3 pb-20 sm:gap-4 sm:px-4"
         style={{ '--glow': glow } as CSSProperties}
       >
         <DetailHeader view={view} />
@@ -77,7 +77,7 @@ export default async function AppDetailPage({ params }: PageProps) {
           <>
             <PlayerTiles players={view.players} playtime={view.playtime} />
 
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
               <ChartPanel title="Players, 30 days" glow={glow}>
                 <AreaChart
                   points={view.playersChart}
