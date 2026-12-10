@@ -9,14 +9,20 @@ function Tile({
   children
 }: {
   label: string
-  note?: ReactNode
+  note?: string
   children: ReactNode
 }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-elevated p-4">
-      <div className="text-xs text-text-muted">{label}</div>
-      <div className="mt-1 text-2xl font-semibold">{children}</div>
-      {note && <div className="mt-1 text-xs text-text-muted">{note}</div>}
+    <div className="panel flex min-w-0 flex-col gap-1 p-3">
+      <div title={label} className="label-mono truncate">
+        {label}
+      </div>
+      <div className="num-glow truncate text-xl font-bold text-text-primary">
+        {children}
+      </div>
+      {note && (
+        <div className="truncate text-[10px] text-text-muted">{note}</div>
+      )}
     </div>
   )
 }
@@ -30,7 +36,7 @@ export function PlayerTiles({ players, playtime }: PlayerTilesProps) {
   return (
     <section
       aria-label="Players"
-      className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
     >
       {players.map((field) => (
         <Tile key={field.key} label={field.label}>
@@ -40,13 +46,11 @@ export function PlayerTiles({ players, playtime }: PlayerTilesProps) {
       {playtime && (
         <Tile
           label="Hours played"
-          note={
-            <>
-              Since {formatUtcMonthYear(playtime.trackedSince)}
-              {playtime.averageHours !== null &&
-                `, ${playtime.averageHours} h per player`}
-            </>
-          }
+          note={`Since ${formatUtcMonthYear(playtime.trackedSince)}${
+            playtime.averageHours !== null
+              ? `, ${playtime.averageHours} h each`
+              : ''
+          }`}
         >
           <BigValue value={playtime.hours} kind="seconds" />
         </Tile>

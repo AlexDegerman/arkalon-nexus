@@ -1,21 +1,22 @@
 import { BigValue } from '@/components/ui/BigValue'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import type { MetricGroupView } from '@/types/stats'
 
 export function MetricGroups({ groups }: { groups: MetricGroupView[] }) {
   return (
     <>
       {groups.map((group) => (
-        <section key={group.key}>
-          <SectionTitle>{group.label}</SectionTitle>
-          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <section key={group.key} className="panel mb-4 break-inside-avoid p-4">
+          <h2 className="label-mono mb-2 text-(--glow)">{group.label}</h2>
+          <dl className="flex flex-col divide-y divide-border-default/60">
             {group.metrics.map((metric) => (
               <div
                 key={metric.key}
-                className="rounded-lg border border-border-default bg-bg-elevated p-4"
+                className="flex items-baseline justify-between gap-3 py-1.5"
               >
-                <dt className="text-xs text-text-muted">{metric.label}</dt>
-                <dd className="mt-1 text-xl font-semibold">
+                <dt className="min-w-0 text-xs text-text-muted">
+                  {metric.label}
+                </dt>
+                <dd className="shrink-0 text-sm font-semibold text-text-primary">
                   <BigValue value={metric.value} kind={metric.kind} />
                 </dd>
               </div>

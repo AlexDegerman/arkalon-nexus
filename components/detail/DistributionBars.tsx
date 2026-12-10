@@ -1,28 +1,24 @@
-import { APPS, type AppSlug } from '@/constants/apps'
 import { BigValue } from '@/components/ui/BigValue'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import type { DistributionView } from '@/types/stats'
 
 const SMALL_BAR_PERCENT = 3
 
-interface DistributionBarsProps {
-  slug: AppSlug
-  distributions: DistributionView[]
-}
-
 export function DistributionBars({
-  slug,
   distributions
-}: DistributionBarsProps) {
-  if (distributions.length === 0) return null
-  const fill = APPS[slug].accent.bg
-
+}: {
+  distributions: DistributionView[]
+}) {
   return (
     <>
       {distributions.map((distribution) => (
-        <section key={distribution.key}>
-          <SectionTitle>{distribution.label}</SectionTitle>
-          <ul className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-elevated p-4">
+        <section
+          key={distribution.key}
+          className="panel mb-4 break-inside-avoid p-4"
+        >
+          <h2 className="label-mono mb-3 text-(--glow)">
+            {distribution.label}
+          </h2>
+          <ul className="flex flex-col gap-2">
             {distribution.buckets.map((bucket) => {
               const percent = bucket.small
                 ? SMALL_BAR_PERCENT
@@ -30,14 +26,14 @@ export function DistributionBars({
               return (
                 <li
                   key={bucket.key}
-                  className="grid grid-cols-[6rem_1fr_4rem] items-center gap-3 text-xs"
+                  className="grid grid-cols-[5.5rem_1fr_3.5rem] items-center gap-3 text-xs"
                 >
                   <span className="truncate text-text-muted">
                     {bucket.label}
                   </span>
-                  <span className="h-2 overflow-hidden rounded-full bg-bg-base">
+                  <span className="h-1.5 overflow-hidden rounded-full bg-bg-base">
                     <span
-                      className={`block h-full rounded-full ${fill}`}
+                      className="block h-full rounded-full bg-(--glow) shadow-[0_0_6px_var(--glow)]"
                       style={{ width: `${percent}%` }}
                     />
                   </span>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { CSSProperties, ReactNode } from 'react'
 import { APPS, toAppSlug } from '@/constants/apps'
+import { APP_STYLES } from '@/constants/appStyles'
 import { AreaChart } from '@/components/charts/AreaChart'
 import { BarChart } from '@/components/charts/BarChart'
 import { AboutSection } from '@/components/detail/AboutSection'
@@ -10,7 +12,6 @@ import { MetricGroups } from '@/components/detail/MetricGroups'
 import { PlayerTiles } from '@/components/detail/PlayerTiles'
 import { Header } from '@/components/layout/Header'
 import { AutoRefresh } from '@/components/ui/AutoRefresh'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import { getAppDetail } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
@@ -28,55 +29,78 @@ export async function generateMetadata({
   }
 }
 
+function ChartPanel({
+  title,
+  glow,
+  children
+}: {
+  title: string
+  glow: string
+  children: ReactNode
+}) {
+  return (
+    <section className="panel p-4">
+      <h2 className="label-mono mb-3 text-(--glow)">{title}</h2>
+      <div style={{ color: glow, filter: `drop-shadow(0 0 4px ${glow}66)` }}>
+        {children}
+      </div>
+    </section>
+  )
+}
+
 export default async function AppDetailPage({ params }: PageProps) {
   const slug = toAppSlug((await params).slug)
   if (!slug) notFound()
 
   const view = await getAppDetail(slug)
-  const accent = APPS[slug].accent.text
+  const glow = APP_STYLES[slug].glow
   const unit = view.activityTitle.startsWith('Hours') ? 'hours' : 'new players'
 
   return (
     <>
       <AutoRefresh />
       <Header updatedAt={view.asOf} />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-24">
+      <main
+        className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20"
+        style={{ '--glow': glow } as CSSProperties}
+      >
         <DetailHeader view={view} />
 
         {!view.hasData ? (
-          <p className="text-sm text-text-muted">
+          <p className="panel p-4 text-sm text-text-muted">
             No data collected for this app yet.
           </p>
         ) : (
           <>
             <PlayerTiles players={view.players} playtime={view.playtime} />
 
-            <div className="grid gap-8 md:grid-cols-2">
-              <section>
-                <SectionTitle>Players, 30 days</SectionTitle>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <ChartPanel title="Players, 30 days" glow={glow}>
                 <AreaChart
                   points={view.playersChart}
                   label="Players over 30 days"
-                  accentClass={accent}
-                  size="lg"
+                  accentClass=""
+                  size="sm"
                   showDates
                 />
-              </section>
-              <section>
-                <SectionTitle>{view.activityTitle}</SectionTitle>
+              </ChartPanel>
+              <ChartPanel title={view.activityTitle} glow={glow}>
                 <BarChart
                   points={view.activity}
                   label={view.activityTitle}
-                  accentClass={accent}
+                  accentClass=""
                   unit={unit}
-                  size="lg"
+                  size="sm"
                   showDates
                 />
-              </section>
+              </ChartPanel>
             </div>
 
-            <MetricGroups groups={view.groups} />
-            <DistributionBars slug={slug} distributions={view.distributions} />
+            <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
+              <MetricGroups groups={view.groups} />
+              <DistributionBars distributions={view.distributions} />
+            </div>
+
             <AboutSection entries={view.about} />
           </>
         )}
