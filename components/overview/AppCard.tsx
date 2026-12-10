@@ -75,6 +75,17 @@ export function AppCard({ card }: { card: AppCardView }) {
           </div>
         </>
       )}
+      <footer className="mt-auto flex items-center justify-between text-xs">
+        <span className="text-accent-nexus">View stats</span>
+        <a
+          href={app.publicUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`relative z-10 hover:underline ${app.accent.text}`}
+        >
+          {app.playLabel}
+        </a>
+      </footer>
     </article>
   )
 }

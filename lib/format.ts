@@ -76,11 +76,11 @@ const COMPACT_TIERS: readonly [bigint, string][] = [
   [1_000n, 'K']
 ]
 
-export function formatPointsCompact(value: bigint): string {
-  if (value < 0n) return '-' + formatPointsCompact(-value)
+export function formatCompact(value: bigint, notation: NotationMode): string {
+  if (value <= 0n) return '0'
   if (value === 0n) return '0'
 
-  if (currentNotation === 'scientific' || value >= 10n ** 168n) {
+  if (notation === 'scientific' || value >= 10n ** 168n) {
     return formatScientific(value)
   }
 
