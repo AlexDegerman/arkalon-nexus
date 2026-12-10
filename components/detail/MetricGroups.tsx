@@ -1,5 +1,6 @@
 import { BigValue } from '@/components/ui/BigValue'
 import { AppSlug } from '@/constants/apps'
+import { isSmallPlayerCount } from '@/constants/metrics'
 import { isCountedSinceStart, TRACKING_START_LABEL } from '@/constants/tracking'
 import type { MetricGroupView } from '@/types/stats'
 
@@ -29,7 +30,11 @@ export function MetricGroups({ slug, groups }: MetricGroupsProps) {
                   )}
                 </dt>
                 <dd className="shrink-0 text-sm font-semibold text-text-primary">
-                  <BigValue value={metric.value} kind={metric.kind} />
+                  {isSmallPlayerCount(slug, metric.key, metric.value) ? (
+                    <span className="font-mono">{'<3'}</span>
+                  ) : (
+                    <BigValue value={metric.value} kind={metric.kind} />
+                  )}
                 </dd>
               </div>
             ))}

@@ -16,8 +16,9 @@ export interface MetricDef {
   group: MetricGroupKey
   kind: MetricKind
   definition: string
+  // Counts of players, shown as <3 when one or two so nobody is singled out
+  playerCount?: boolean
 }
-
 export interface DistributionDef {
   label: string
   definition: string
@@ -516,17 +517,12 @@ export const APP_METRICS: Record<AppSlug, AppMetricConfig> = {
         kind: 'count',
         definition: 'Achievements unlocked by players.'
       },
-      omega_convergence_players: {
-        label: 'Reached Omega Convergence',
-        group: 'progress',
-        kind: 'count',
-        definition: 'Players who have completed at least one Tier 3 prestige.'
-      },
       capped_players: {
         label: 'Players at the RP cap',
         group: 'progress',
         kind: 'count',
-        definition: 'Players whose all-time RP has reached 10^1000.'
+        definition: 'Players whose all-time RP has reached 10^1000.',
+        playerCount: true
       }
     },
     distributions: {
@@ -596,4 +592,13 @@ export function getMetricGroups(slug: AppSlug): MetricGroupSpec[] {
     label: GROUP_LABELS[group],
     keys
   }))
+}
+
+export function isSmallPlayerCount(
+  slug: AppSlug,
+  key: string,
+  value: string
+): boolean {
+  if (!APP_METRICS[slug].metrics[key]?.playerCount) return false
+  return value === '1' || value === '2'
 }

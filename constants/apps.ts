@@ -74,11 +74,7 @@ export const APPS = {
       fill: 'fill-accent-labs',
       bg: 'bg-accent-labs'
     },
-    heroMetrics: [
-      'rp_all_time_sum',
-      'prestiges_total',
-      'omega_convergence_players'
-    ]
+    heroMetrics: ['rp_all_time_sum', 'prestiges_total', 'megaprojects_total']
   }
 } as const satisfies Record<string, AppEntry>
 

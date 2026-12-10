@@ -8,6 +8,7 @@ import { BigValue } from '@/components/ui/BigValue'
 import { StatusDot, statusLabel } from '@/components/ui/StatusDot'
 import { formatUtcClock } from '@/lib/format'
 import type { AppCardView } from '@/types/stats'
+import { isSmallPlayerCount } from '@/constants/metrics'
 
 function Stat({
   label,
@@ -86,7 +87,11 @@ export function AppCard({ card }: { card: AppCardView }) {
             )}
             {card.heroMetrics.map((metric) => (
               <Stat key={metric.key} label={metric.label}>
-                <BigValue value={metric.value} kind={metric.kind} />
+                {isSmallPlayerCount(card.slug, metric.key, metric.value) ? (
+                  <span className="font-mono">{'<3'}</span>
+                ) : (
+                  <BigValue value={metric.value} kind={metric.kind} />
+                )}
               </Stat>
             ))}
           </dl>
