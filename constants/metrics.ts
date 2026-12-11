@@ -48,6 +48,8 @@ export interface PulseLineDef {
   app: AppSlug
   source: PulseSource
   template: string
+  // Used when the change is exactly 1
+  singular: string
 }
 
 export interface MetricGroupSpec {
@@ -551,32 +553,38 @@ export const PULSE_LINES: readonly PulseLineDef[] = [
   {
     app: 'network',
     source: { kind: 'players' },
-    template: '+{n} new players joined the universe'
+    template: '+{n} new players joined the universe',
+    singular: '+{n} new player joined the universe'
   },
   {
     app: 'rps',
     source: { kind: 'metric', key: 'predictions_total' },
-    template: '+{n} predictions in RPS League'
+    template: '+{n} predictions in RPS League',
+    singular: '+{n} prediction in RPS League'
   },
   {
     app: 'rps',
     source: { kind: 'metric', key: 'world_bosses_defeated_total' },
-    template: '+{n} World Bosses defeated in RPS League'
+    template: '+{n} World Bosses defeated in RPS League',
+    singular: '+{n} World Boss defeated in RPS League'
   },
   {
     app: 'daily',
     source: { kind: 'metric', key: 'attempts_total' },
-    template: '+{n} puzzles played in Arkalon Daily'
+    template: '+{n} puzzles played in Arkalon Daily',
+    singular: '+{n} puzzle played in Arkalon Daily'
   },
   {
     app: 'labs',
     source: { kind: 'metric', key: 'prestiges_total' },
-    template: '+{n} prestiges in Arkalon Labs'
+    template: '+{n} prestiges in Arkalon Labs',
+    singular: '+{n} prestige in Arkalon Labs'
   },
   {
     app: 'labs',
     source: { kind: 'metric', key: 'challenge_tiers_completed_total' },
-    template: '+{n} Facility Challenge tiers cleared in Arkalon Labs'
+    template: '+{n} Facility Challenge tiers cleared in Arkalon Labs',
+    singular: '+{n} Facility Challenge tier cleared in Arkalon Labs'
   }
 ]
 

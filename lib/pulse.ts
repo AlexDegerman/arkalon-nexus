@@ -37,7 +37,6 @@ export function buildPulse(
 
   PULSE_LINES.forEach((def, index) => {
     const series = byApp.get(def.app) ?? []
-    const [prefix = '', suffix = ''] = def.template.split('{n}')
 
     for (let i = 1; i < series.length; i++) {
       const previous = series[i - 1]
@@ -53,6 +52,9 @@ export function buildPulse(
 
       const delta = parseBigInt(after) - parseBigInt(before)
       if (delta <= 0n) continue
+
+      const template = delta === 1n ? def.singular : def.template
+      const [prefix = '', suffix = ''] = template.split('{n}')
 
       found.push({
         at,
