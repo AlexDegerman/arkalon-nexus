@@ -239,7 +239,7 @@ Planned improvements:
 
 - Supported platforms: Modern desktop and mobile browsers, including Chrome, Firefox, Safari and Edge, down to 320 px wide screens.
 - Accounts: None. Nexus is fully anonymous.
-- Privacy: No cookies, accounts or personal information. Only aggregated totals are shown, and nothing on the page can identify a player.
+- Privacy: No cookies, accounts or personal information, and no third-party requests: fonts, music and images are all served from Nexus itself. Only aggregated totals are shown, and nothing on the page can identify a player. The ecosystem-wide [Privacy Policy](https://network.rpsleague.fi/privacy) covers the data behind these totals.
 
 ## License
 

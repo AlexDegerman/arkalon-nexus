@@ -47,7 +47,7 @@ function ArkalonEmblem({
 // Set type to 'new' (green) or 'updated' (golden/amber). Set to null when there are no active alerts.
 // Bump 'id' whenever a game launches or receives a major update to show the badge to all players.
 export const LATEST_NETWORK_ALERT = {
-  id: 'arkalon-labs-v1',
+  id: 'arkalon-nexus-v1',
   type: null as 'new' | 'updated' | null
 }
 
@@ -72,6 +72,11 @@ const NETWORK_LINKS = [
   }
 ] as const
 
+const LEGAL_LINKS = [
+  { label: 'Privacy', href: 'https://network.rpsleague.fi/privacy' },
+  { label: 'Terms', href: 'https://network.rpsleague.fi/terms' }
+] as const
+
 interface ArkalonNetworkWidgetProps {
   storageKey?: string
   theme?: 'dark' | 'light'
@@ -88,23 +93,28 @@ export function ArkalonNetworkWidget({
   const [isFirstTimeDiscovery, setIsFirstTimeDiscovery] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (saved === 'false') setCollapsed(false)
+    // Defer to the next frame so state updates run outside the effect body
+    const id = requestAnimationFrame(() => {
+      setMounted(true)
+      try {
+        const saved = localStorage.getItem(storageKey)
+        if (saved === 'false') setCollapsed(false)
 
-      const discovered = localStorage.getItem(DISCOVERY_STORAGE_KEY) === '1'
-      if (!discovered) {
-        setIsFirstTimeDiscovery(true)
-      }
-
-      if (LATEST_NETWORK_ALERT.type) {
-        const seenAlert = localStorage.getItem(SEEN_ALERT_STORAGE_KEY)
-        if (seenAlert !== LATEST_NETWORK_ALERT.id) {
-          setActiveAlert(LATEST_NETWORK_ALERT.type)
+        const discovered = localStorage.getItem(DISCOVERY_STORAGE_KEY) === '1'
+        if (!discovered) {
+          setIsFirstTimeDiscovery(true)
         }
-      }
-    } catch {}
+
+        if (LATEST_NETWORK_ALERT.type) {
+          const seenAlert = localStorage.getItem(SEEN_ALERT_STORAGE_KEY)
+          if (seenAlert !== LATEST_NETWORK_ALERT.id) {
+            setActiveAlert(LATEST_NETWORK_ALERT.type)
+          }
+        }
+      } catch {}
+    })
+
+    return () => cancelAnimationFrame(id)
   }, [storageKey])
 
   const toggleCollapse = () => {
@@ -224,6 +234,20 @@ export function ArkalonNetworkWidget({
                   </a>
                 )
               })}
+            </div>
+
+            <div className="flex items-center justify-center gap-4 border-t border-(--border-default)/60 pt-2">
+              {LEGAL_LINKS.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-0.5 text-[9px] font-mono uppercase tracking-widest text-(--text-secondary) hover:text-(--text-primary) transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
             </div>
           </div>
         </>
