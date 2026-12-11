@@ -1,22 +1,8 @@
 import { BigValue } from '@/components/ui/BigValue'
-import type { DistributionBucketView, DistributionView } from '@/types/stats'
+import { hiddenBucketKeys } from '@/lib/privacy'
+import type { DistributionView } from '@/types/stats'
 
 const SMALL_BAR_PERCENT = 3
-
-// Buckets add up to a visible total, so a single hidden bucket could be
-// worked out by subtraction. The next smallest bucket is hidden with it.
-function hiddenKeys(buckets: DistributionBucketView[]): Set<string> {
-  const hidden = new Set(
-    buckets.filter((bucket) => bucket.small).map((bucket) => bucket.key)
-  )
-  if (hidden.size !== 1) return hidden
-
-  const partner = buckets
-    .filter((bucket) => !bucket.small && bucket.count > 0)
-    .sort((a, b) => a.count - b.count)[0]
-  if (partner) hidden.add(partner.key)
-  return hidden
-}
 
 export function DistributionBars({
   distributions
@@ -26,7 +12,7 @@ export function DistributionBars({
   return (
     <>
       {distributions.map((distribution) => {
-        const hidden = hiddenKeys(distribution.buckets)
+        const hidden = hiddenBucketKeys(distribution.buckets)
         return (
           <section
             key={distribution.key}
